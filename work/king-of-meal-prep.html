@@ -82,9 +82,17 @@
             <p>
               It serves a browser or an installed PWA behind a private reverse proxy.
               One Gunicorn process with eight threads runs Flask, a read-write SQLite
-              application database, and a read-only SQLite nutrition index. An
-              external model API and SMTP are optional and off by default, so the
-              system keeps working when neither is reachable.
+              application database, and a read-only SQLite nutrition index. There is
+              no in-app sign-in: it was removed in release 3.0.0, and the documented
+              access control is the network boundary in front of the application.
+            </p>
+            <p>
+              AI is strictly optional. Since release 3.2.0 every model call goes
+              through one layer of registered tasks, each with a fixed prompt, a reply
+              checked against a declared schema and a daily cap held by a call log
+              written before the request. Tests fail the build if household data could
+              reach a hosted provider, and with no AI configured the rest of the
+              application works unchanged.
             </p>
             <p>
               The reference container runs as an unprivileged user, drops all

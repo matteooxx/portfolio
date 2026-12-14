@@ -14,7 +14,11 @@ on 21-22 October 2026 fixed the fake SemiBold face, converted every internal
 link to its clean URL, gave each page its own structured data, associated the
 contact form's errors with their fields, added rate limiting to the contact
 endpoint, and raised non-text contrast to the 3:1 floor. See Operational
-Invariants below for what must not be undone.
+Invariants below for what must not be undone. On 14 December 2026 the pages
+gained the Deloitte role, a status line that no longer says "available now",
+the plan-council project, and corrected King of Meal Prep (3.2.0) and Vedetta
+(six adapters) claims, from the canonical CV README and the project briefings
+refreshed that day.
 
 The public pages are:
 
@@ -29,6 +33,22 @@ The public pages are:
 
 ## Claim Boundaries
 
+- Current role (since 9 November 2026): **Junior Cloud Infrastructure
+  Architect, Deloitte Italia - NextHub Bari**, permanent contract, Technology
+  and Transformation, Platform Development and Integration team. "Analyst" is
+  the internal grade and is never written as the title. The site carries the
+  canonical CV README's bullets 1 and 2 only: support of a production AWS
+  platform for a multi-bank client (manual OS and software updates on EC2,
+  site maintenance windows with redirects to maintenance pages) and
+  infrastructure and CI/CD troubleshooting **with the team** (a Jenkins
+  pipeline failure traced to an indentation error). The platform was already
+  designed and running: never "designed", "built", "automated patching" or a
+  solo win. Never name a client; "multi-bank client" is the most specific
+  wording allowed. No metrics. The proposed automation and the Azure AI + AWS
+  onboarding stay off the site, and so does the probation period.
+- Status line: "Employed, open to roles in Ireland" (operator's choice,
+  14 December 2026). "Available now" and "available to start immediately"
+  were retired from the home, CV and contact pages the same day.
 - AWS employment is `Support Engineer Intern - Deployment`, March-August 2026.
 - AWS claims cover what the operator confirmed on 12 October 2026 and the
   canonical CV README records: **real customer cases** resolved through the
@@ -54,7 +74,19 @@ The public pages are:
   analysis put in place - with no claimed effect attached to it.
 - Outlier AI work covers model-output evaluation and structured feedback.
 - King of Meal Prep, recsbot, Taste Platform, Vedetta, Home Server NAS
-  Platform, and this portfolio are personal work.
+  Platform, plan-council, and this portfolio are personal work.
+- King of Meal Prep facts follow its briefing at `821ee77` (v3.2.0,
+  14 December 2026): open source under MIT; **no in-app sign-in since 3.0.0**
+  (never write authentication, login or multi-user isolation for it); email
+  removed in 3.0.0; an optional AI layer with registered tasks, schema-checked
+  replies, daily caps and privacy tests, released in 3.2.0; 881 tests at
+  3.2.0; CI with a dependency audit, a container boot check and CodeQL. Local
+  AI providers (4.0.0) are in development and must not be listed. Never claim
+  users, medical accuracy, or that every line was hand-written.
+- plan-council (`matteooxx/plan-council`, MIT) is a Claude Code plugin. Its
+  only source is the public README: blind parallel plans, a parallel
+  cross-attack, a read-only arbiter, risk-based task assignment, and the
+  execution rules. No users, stars, adoption, or measured quality gains.
 - Tensei, SafeZone, Project ARIA, and the IoT Traffic Control System must retain
   explicit group attribution.
 - SafeZone is a high-level public narrative only. Never add its source,
@@ -94,7 +126,8 @@ The public pages are:
   conferring. October 2026 is only the date of the in-person ceremony and
   belongs on the site nowhere. Never call it an Honours
   degree. The AWS internship was its Stage 3 work placement. Availability to
-  start immediately may be stated.
+  start immediately is no longer stated on the site (see the status line
+  above).
 - The AWS internship ended in August 2026 and may be described as completed.
   Collaboration with EMEA and Americas teams is supported; formal on-call or
   incident ownership is not.
@@ -113,8 +146,8 @@ The public pages are:
   (such as Nmap, Scrapy, and boto3) stay off the site, and Stage 4 modules
   were not taken.
 - Source links may point only to the public personal repositories
-  `king-of-meal-prep`, `recsbot`, `taste-platform`, `vedetta`, and
-  `portfolio`. Never link group, private, or legacy repositories. The three
+  `king-of-meal-prep`, `recsbot`, `taste-platform`, `vedetta`,
+  `plan-council`, and `portfolio`. Never link group, private, or legacy repositories. The three
   archived utility repositories (`House-scraper`, `whisper-transcriber`,
   `yt-mp3-downloader`) stay off the site: the portfolio does not describe
   them.
@@ -122,15 +155,22 @@ The public pages are:
   record. Its watchlist, profile and targeting rules are private and live
   only on the operator's server: never publish an employer name, a rule, or
   anything from `private-ops/vedetta/`. The public numbers are the ones in
-  its own README (36 confirmed sources across 40 employers).
+  its own README (36 confirmed sources across 40 employers, reached by the
+  first four adapters; six run in production since 9 December 2026). Since
+  14 December 2026 the build is described as "designed, built (AI-assisted)
+  and operated", without naming the tool. Never claim `robots.txt`
+  compliance or conditional requests: its README says no `Disallow` rule is
+  evaluated and no request is conditional. About 1,250 tests and 19 ADRs at
+  `ed02dd0`; deployments since 29 November 2026 keep a snapshot and a
+  rollback image.
 - Vedetta's operation may be described as it is in its briefing: a cron-run
   throwaway container with a read-only root filesystem, all capabilities
   dropped, `no-new-privileges` and resource limits, a separate loopback-bound
   interface published only over the private tailnet, an outbox that retries an
   undelivered digest, an alert on a failed run, and a network-free pytest suite
   in GitHub Actions on Python 3.11 and 3.12. Do not claim users, stars,
-  adoption, job-search outcomes, time saved, the unwritten Ashby or Lever
-  adapters, an implemented AI worker, or authentication in the web interface -
+  adoption, job-search outcomes, time saved, the unwritten Lever adapter (Ashby
+  was written in December 2026), the designed-only interface for AI agents, an implemented AI worker, or authentication in the web interface -
   it has none by design.
 
 - **He lives in Italy and is targeting the Irish market. Write both, never
@@ -235,8 +275,9 @@ byte-identical. Headings stay at document sizes: the largest is under
 Layout: a label column (`--label`) holds the section label, dates or record
 type; the wide column holds the content. Rows are separated by rules, not
 boxed into cards. The home page opens with a title block - identity on the
-left, a ruled field list (location, status, degree, most recent role) on the
-right - the same shape as `assets/og-card.png`. Ownership is structural: a
+left, a ruled field list (location, work rights, status, degree, current role) on the
+right - the same shape as `assets/og-card.png`. The last field is the
+current role since 14 December 2026. Ownership is structural: a
 solid ink rule on personal work, a dashed grey rule on group work.
 
 Motion: none beyond state feedback on hover and focus, all of it listed

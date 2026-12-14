@@ -205,9 +205,9 @@
         <p>
           Employers do not run their own job boards; they buy them. So an adapter
           is written once per hiring platform and serves every employer on it,
-          which makes coverage grow per platform rather than per employer. Four
-          implemented paths currently reach 36 confirmed sources across 40
-          employers on the author's own watchlist.
+          which makes coverage grow per platform rather than per employer. Six
+          adapters run in production; the first four reached 36 confirmed sources
+          across 40 employers on the author's own watchlist.
         </p>
         <ul class="bullet-list">
           <li><strong>The platform adapters</strong> answer unauthenticated requests with clean JSON carrying stable posting identifiers and publication dates, so no headless browser is needed anywhere in the system.</li>
@@ -215,10 +215,11 @@
           <li><strong>Its catch, found within an hour of testing:</strong> the pattern separating job pages from content pages has to be configured per source. A single global pattern was wrong in both directions - loose enough to match a careers blog, strict enough to lose an employer whose postings live under opaque identifiers.</li>
         </ul>
         <p>
-          Crawling is deliberately quiet: the robots file is read before a host is
-          touched, requests identify themselves, each source is polled once a day
-          and conditionally where the platform supports it. On a day with no new
-          postings an employer costs a single small request.
+          Crawling is deliberately quiet: requests identify the program, each source
+          is polled once a day, and detail pages are fetched only for postings that
+          are new. The README states what the crawler does not do instead of
+          implying compliance: no robots-file rule is evaluated and no request is
+          conditional.
         </p>
       </div>
     </section>

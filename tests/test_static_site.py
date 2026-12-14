@@ -206,6 +206,19 @@ class StaticSiteTests(unittest.TestCase):
             # The mentor's phrase about ARIA refers to the hosted browser
             # simulation, not to a kiosk that ran.
             "deployed on live infrastructure",
+            # Vedetta's README states that no robots-file rule is evaluated
+            # and no request is conditional; the site said the opposite until
+            # 14 December 2026.
+            "robots file honoured",
+            "robots file is read",
+            "conditional requests where supported",
+            # King of Meal Prep removed in-app sign-in and email in 3.0.0.
+            "Docker with authentication",
+            "deployment with authentication",
+            # Deloitte: "Analyst" is the internal grade, never the title, and
+            # the EC2 updates are manual; automation is only proposed.
+            "Analyst",
+            "automated patching",
         )
         for phrase in corrected:
             self.assertNotIn(phrase, text)
@@ -233,6 +246,7 @@ class StaticSiteTests(unittest.TestCase):
             "taste-platform",
             "portfolio",
             "vedetta",
+            "plan-council",
         }
         for page_name in PAGES:
             parser = ReferenceParser()
