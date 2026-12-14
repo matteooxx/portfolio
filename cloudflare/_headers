@@ -1,5 +1,5 @@
 /*
-  Content-Security-Policy: default-src 'self'; base-uri 'self'; connect-src 'self'; font-src 'self'; form-action 'self'; frame-ancestors 'none'; frame-src https://challenges.cloudflare.com; img-src 'self' data:; object-src 'none'; script-src 'self' 'sha256-HqeOkmrVcJpmtGeukXSenfYh6mMdWZBtNj+RrurzEz4=' 'sha256-hspyeiP1U4WxhPJ+oTpg8skeWh38Dk8ik0ZL4pVE6uQ=' 'sha256-5N4B5VL+uQpwFfbOKBoJji2amtRUcxFugnW/GAYzfW8=' 'sha256-N86xYmqjX0cEfGqgRUe/WWKxGq/TyWzgIvl4gtG7JA0=' 'sha256-w0IVv2zp82J1tTP4Tq15w1vRo98jF95p1qENyfgJFeA=' 'sha256-Jd6RrMhwA7nf/bZYEdFxP3yu7gfHzBB5q+gBgefnZc8=' 'sha256-6iYF6nwat2yOzfA47qAvdoBB7NV44ih0/g2RHbbiGwk=' 'sha256-pOtBRngJHEepanQltExOUwBEXbhKZA60rJdNpt86E90=' 'sha256-W1FNPJQbQM/lLAyOMdAppNMvlBVHEQ5O1uUjwlMdW+M=' 'sha256-GYuXr3qneR2La91bOTM3mizGlKPmdR8bLeJlLjKQAms=' 'sha256-W+nojiwOZIpc4yR78k3M7Cq82LjZyzoGvfrUAJwi4uI=' https://challenges.cloudflare.com; style-src 'self'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; connect-src 'self'; font-src 'self'; form-action 'self'; frame-ancestors 'none'; frame-src https://challenges.cloudflare.com; img-src 'self' data:; object-src 'none'; script-src 'self' 'sha256-c+zIFukLA4tCBPej91cVX1LuPZjjobSPIjWzx8NI8WM=' 'sha256-LFeq31Wj+I8I7HDCxQw/31GK7Y5aDnMmhtDmeYldf/w=' 'sha256-B4q85fxXZvsROn54e93mFKhSJBI0+lru8vQ2UF54/14=' 'sha256-Dd0QeQf3DSpxOT7nPzS0c5rmb7j1M06nohtY2po2E5Q=' 'sha256-QXMpAvzfy7L69StKRyWZzZ33gQSHQXimV+SNWVSHssw=' 'sha256-+pWrNmqdZr7BgHpCsf4MzQhNanqEQlO26XrTqghw82w=' 'sha256-0G1TDfpJ/UgUWLekUI+qJ4NiGo5+QVw9bivoRqBH64w=' 'sha256-KFrJz8y7wWYSRX612uI1UEdY4pq5HBoKWtGF8mXFETs=' 'sha256-cUZc5GaAYAE+pCnX2nZnJLOzzl9TgKNxe/k/cgpvlvw=' 'sha256-3JuvCaOiDhI5NaMw+VymBuy4lRnEekx2OYOVgUGNjzo=' 'sha256-/UNUMsXgLGtcMDUXLjfuruKC2ytinUFXz87OSFSlBkg=' 'sha256-U/hEdsn9AZu0W1X4xfhHaSz5dig6g4nzblXsOGo0IhE=' https://challenges.cloudflare.com; style-src 'self'; upgrade-insecure-requests
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Resource-Policy: same-origin
   Permissions-Policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
@@ -86,7 +86,7 @@
 /assets/king-meal-prep.webp
   Cache-Control: public, max-age=2592000, immutable
 
-/assets/og-card.png
+/assets/og-card-2026-12.png
   Cache-Control: public, max-age=2592000, immutable
 
 /assets/recsbot-interface.webp

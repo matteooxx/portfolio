@@ -29,7 +29,8 @@ The public pages are:
 - `cv.html`
 - `contact.html`
 - `work/king-of-meal-prep.html`, `work/recsbot.html`,
-  `work/taste-platform.html`, `work/home-server.html`, `work/vedetta.html`
+  `work/taste-platform.html`, `work/home-server.html`, `work/vedetta.html`,
+  `work/plan-council.html` (added 14 December 2026)
 
 ## Claim Boundaries
 
@@ -219,7 +220,10 @@ Do not replace them with screenshots from private NAS runtimes or real user
 data. Do not add screenshots from SafeZone, Tensei, Project ARIA, customer
 systems, cloud consoles, or employer-managed tools.
 
-`assets/og-card.png` is the 1200x630 link-preview card: a text-only design
+`assets/og-card-2026-12.png` is the 1200x630 link-preview card (redrawn and renamed
+on 14 December 2026: the old `og-card.png` still said "solutions engineer", a
+title retired in October, and the file is cached `immutable` for 30 days, so a
+replacement needs a new name). It is a text-only design
 with no screenshot or embedded metadata. Every page except `404.html` declares
 it with a `canonical` link and `og:url` set to the clean URL
 (`https://matteomastore.com/about`, not `about.html`), because Cloudflare
@@ -276,7 +280,7 @@ Layout: a label column (`--label`) holds the section label, dates or record
 type; the wide column holds the content. Rows are separated by rules, not
 boxed into cards. The home page opens with a title block - identity on the
 left, a ruled field list (location, work rights, status, degree, current role) on the
-right - the same shape as `assets/og-card.png`. The last field is the
+right - the same shape as `assets/og-card-2026-12.png`. The last field is the
 current role since 14 December 2026. Ownership is structural: a
 solid ink rule on personal work, a dashed grey rule on group work.
 
@@ -312,7 +316,7 @@ navigation.
 
 **The CSP carries one script hash per page, not one for the site.** `script-src`
 has no `'unsafe-inline'`, so each page's inline JSON-LD is allowed only by its
-own `sha256-`. Since the structured data became per-page there are 11 hashes
+own `sha256-`. Since the structured data became per-page there are 12 hashes (one per indexable page, as of 14 December 2026)
 listed in `cloudflare/_headers`. Changing any page's JSON-LD by even one byte
 means regenerating that page's hash, which is what
 `python3 scripts/refresh-csp-hashes.py` is for;
@@ -413,16 +417,16 @@ docker rm -f "$CID"
 ```
 
 Expected: `200` for `/api/health`, and `10` for the home page - a bare status
-code cannot tell an empty 200 from a rendered page, so assert the text. All 31
+code cannot tell an empty 200 from a rendered page, so assert the text. All 32
 public URLs answer `200` with a non-empty body: `/` and the seven root pages,
-the five `work/*.html` case studies, `style.css`, `script.js`,
+the six `work/*.html` case studies, `style.css`, `script.js`,
 `contact-config.js`, `robots.txt`, `sitemap.xml`, the three icons, the four
 `assets/` images and `LUCIDE-LICENSE.txt`, the three subset fonts and
 `OFL-IBM-Plex.txt`, and `/api/health`. `POST /api/contact` with a valid JSON body returns
 `{"success": true, ...}` and a `submissionId`; a malformed address returns
 `400`. Every page carries `X-Content-Type-Options`, `Referrer-Policy` and
 `X-Frame-Options`. Resolving each `href`/`src` against its own page and
-fetching it gives 176 links, 0 broken - worth running, because
+fetching it gives 194 links, 0 broken (measured 14 December 2026) - worth running, because
 `test_local_references_exist` skips any reference starting with `/` and the
 `work/` pages use nothing else.
 
@@ -441,13 +445,13 @@ docker run --rm -v "$PWD":/src:ro -w /work --tmpfs /work:rw,exec,size=1g   node:
 ```
 
 Expected: `node --check` clean on `script.js` and `worker/index.mjs`,
-`# pass 13 / # fail 0` from `node --test tests/worker.test.mjs`, the five
-`test -f` asset lines, then `Ran 18 tests ... OK` from unittest, with
+`# pass 17 / # fail 0` from `node --test tests/worker.test.mjs`, the five
+`test -f` asset lines, then `Ran 26 tests ... OK` from unittest, with
 `Cloudflare Pages export ready` and `Files: 30` printed by the export test.
-31 tests in total. `make cloudflare-build` prints the same `Files: 30`.
+43 tests in total (measured 14 December 2026). `make cloudflare-build` prints the same `Files: 30`.
 Splitting the paths also works and needs no `apt-get`: `python:3.12-slim` for
-`python -m unittest discover -s tests -v` (18 tests) and `node:22-slim` for the
-three Node lines (13 tests).
+`python -m unittest discover -s tests -v` (26 tests) and `node:22-slim` for the
+three Node lines (17 tests).
 
 Mount read-only and copy to a tmpfs. `python:3.12-slim` and `node:22-slim` both
 default to root, which matters because every archive file is mode `0660`: a

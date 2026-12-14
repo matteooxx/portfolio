@@ -9,7 +9,7 @@ check:
 	node --test tests/worker.test.mjs
 	test -f assets/king-meal-prep.webp
 	test -f assets/recsbot-interface.webp
-	test -f assets/og-card.png
+	test -f assets/og-card-2026-12.png
 	test -f assets/fonts/plex-sans-400.woff2
 	test -f assets/fonts/plex-mono-400.woff2
 	python3 -m unittest discover -s tests

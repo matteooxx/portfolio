@@ -25,6 +25,7 @@ PAGES = (
     "work/taste-platform.html",
     "work/home-server.html",
     "work/vedetta.html",
+    "work/plan-council.html",
     "404.html",
 )
 
@@ -319,7 +320,7 @@ class StaticSiteTests(unittest.TestCase):
             self.assertEqual(urls, [expected, expected], page_name)
 
     def test_open_graph_card_has_the_declared_dimensions(self) -> None:
-        with (ROOT / "assets/og-card.png").open("rb") as handle:
+        with (ROOT / "assets/og-card-2026-12.png").open("rb") as handle:
             signature = handle.read(24)
         self.assertEqual(signature[:8], b"\x89PNG\r\n\x1a\n")
         self.assertEqual(struct.unpack(">II", signature[16:24]), (1200, 630))
@@ -634,7 +635,7 @@ class StaticSiteTests(unittest.TestCase):
         budget = {
             "style.css": 36_000,
             "script.js": 14_000,
-            "assets/og-card.png": 20_000,
+            "assets/og-card-2026-12.png": 20_000,
             "assets/king-meal-prep.webp": 34_000,
             "assets/recsbot-interface.webp": 30_000,
             "assets/vedetta-interface.webp": 28_000,
